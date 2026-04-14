@@ -2,20 +2,37 @@ import { View, Text, TouchableOpacity, FlatList, ActivityIndicator } from "react
 import { useRouter } from "expo-router";
 import { useCreditCards } from "../../../src/hooks/usePayables";
 import { CreditCard } from "../../../src/types/transaction";
+import dayjs from "dayjs";
+
+function getNextPaymentDue(cutoffDay: number, graceDays: number): string {
+  const today = dayjs();
+  // Próxima fecha de corte: este mes o el siguiente
+  let cutoff = today.date(cutoffDay);
+  if (cutoff.isBefore(today, "day")) cutoff = cutoff.add(1, "month");
+  const paymentDue = cutoff.add(graceDays, "day");
+  return paymentDue.format("D [de] MMMM");
+}
 
 function CreditCardItem({ card }: { card: CreditCard }) {
+  const paymentDue = getNextPaymentDue(card.cutoff_day, card.payment_grace_days);
+
   return (
     <View className="border border-gray-100 rounded-xl px-4 py-3 mb-3">
-      <Text className="text-base font-semibold text-gray-900">{card.name}</Text>
-      <Text className="text-sm text-gray-500 mt-1">···{card.last_four}</Text>
+      <View className="flex-row justify-between items-center">
+        <Text className="text-base font-semibold text-gray-900">{card.name}</Text>
+        <Text className="text-sm text-gray-400">···{card.last_four}</Text>
+      </View>
       <View className="flex-row justify-between mt-2">
         <Text className="text-sm text-gray-500">
-          Corte: día {card.cutoff_day} de cada mes
+          Corte: día {card.cutoff_day}
         </Text>
         <Text className="text-sm text-gray-500">
-          {card.currency} {card.credit_limit.toLocaleString()}
+          Pago límite: {paymentDue}
         </Text>
       </View>
+      <Text className="text-sm font-medium text-gray-700 mt-1">
+        Límite: {card.currency} {card.credit_limit.toLocaleString("es-MX", { minimumFractionDigits: 2 })}
+      </Text>
     </View>
   );
 }

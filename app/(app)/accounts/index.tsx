@@ -12,8 +12,9 @@ import { Account } from "../../../src/types/transaction";
 
 const ACCOUNT_TYPE_LABEL: Record<string, string> = {
   cash: "Efectivo",
-  bank: "Banco",
-  digital_wallet: "Billetera digital",
+  checking: "Cuenta corriente",
+  savings: "Ahorro",
+  investment: "Inversión",
 };
 
 function AccountItem({ item }: { item: Account }) {

@@ -4,7 +4,11 @@ import * as SecureStore from "expo-secure-store";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ActivityIndicator, View } from "react-native";
 import { useAuthStore } from "../src/store/auth";
+import dayjs from "dayjs";
+import "dayjs/locale/es";
 import "../global.css";
+
+dayjs.locale("es");
 
 const queryClient = new QueryClient();
 
