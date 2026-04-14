@@ -4,24 +4,7 @@ import { useCreditCards } from "../../../src/hooks/usePayables";
 import { CreditCard } from "../../../src/types/transaction";
 import dayjs from "dayjs";
 
-function getNextPaymentDue(cutoffDay: number, graceDays: number): string {
-  const today = dayjs();
-  const cutoffThisMonth = today.date(cutoffDay);
-  const paymentDueThisMonth = cutoffThisMonth.add(graceDays, "day");
-
-  // Si aún estamos dentro del período de pago (corte ya pasó pero pago no venció)
-  if (!paymentDueThisMonth.isBefore(today, "day")) {
-    return paymentDueThisMonth.format("D [de] MMMM");
-  }
-
-  // Si ya pasó la fecha de pago de este mes → mostrar el del próximo ciclo
-  const cutoffNextMonth = cutoffThisMonth.add(1, "month");
-  return cutoffNextMonth.add(graceDays, "day").format("D [de] MMMM");
-}
-
 function CreditCardItem({ card }: { card: CreditCard }) {
-  const paymentDue = getNextPaymentDue(card.cutoff_day, card.payment_grace_days);
-
   return (
     <View className="border border-gray-100 rounded-xl px-4 py-3 mb-3">
       <View className="flex-row justify-between items-center">
@@ -33,7 +16,7 @@ function CreditCardItem({ card }: { card: CreditCard }) {
           Corte: día {card.cutoff_day}
         </Text>
         <Text className="text-sm text-gray-500">
-          Pago límite: {paymentDue}
+          Pago límite: {dayjs(card.payment_due_date).format("D [de] MMMM")}
         </Text>
       </View>
       <Text className="text-sm font-medium text-gray-700 mt-1">

@@ -57,6 +57,7 @@ export interface CreditCard {
   last_four: string;
   cutoff_day: number;
   payment_grace_days: number;
+  payment_due_date: string; // ISO 8601 — calculado por el backend
   credit_limit: number;
   currency: string;
 }
