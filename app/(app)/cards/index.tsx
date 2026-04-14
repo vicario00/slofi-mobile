@@ -6,11 +6,17 @@ import dayjs from "dayjs";
 
 function getNextPaymentDue(cutoffDay: number, graceDays: number): string {
   const today = dayjs();
-  // Próxima fecha de corte: este mes o el siguiente
-  let cutoff = today.date(cutoffDay);
-  if (cutoff.isBefore(today, "day")) cutoff = cutoff.add(1, "month");
-  const paymentDue = cutoff.add(graceDays, "day");
-  return paymentDue.format("D [de] MMMM");
+  const cutoffThisMonth = today.date(cutoffDay);
+  const paymentDueThisMonth = cutoffThisMonth.add(graceDays, "day");
+
+  // Si aún estamos dentro del período de pago (corte ya pasó pero pago no venció)
+  if (!paymentDueThisMonth.isBefore(today, "day")) {
+    return paymentDueThisMonth.format("D [de] MMMM");
+  }
+
+  // Si ya pasó la fecha de pago de este mes → mostrar el del próximo ciclo
+  const cutoffNextMonth = cutoffThisMonth.add(1, "month");
+  return cutoffNextMonth.add(graceDays, "day").format("D [de] MMMM");
 }
 
 function CreditCardItem({ card }: { card: CreditCard }) {
