@@ -12,12 +12,13 @@ import {
 import { useRouter } from "expo-router";
 import { useCreateAccount } from "../../../src/hooks/usePayables";
 
-type AccountType = "cash" | "bank" | "digital_wallet";
+type AccountType = "cash" | "checking" | "savings" | "investment";
 
 const ACCOUNT_TYPES: { value: AccountType; label: string }[] = [
   { value: "cash", label: "Efectivo" },
-  { value: "bank", label: "Banco" },
-  { value: "digital_wallet", label: "Billetera digital" },
+  { value: "checking", label: "Cuenta" },
+  { value: "savings", label: "Ahorro" },
+  { value: "investment", label: "Inversión" },
 ];
 
 export default function NewAccountScreen() {

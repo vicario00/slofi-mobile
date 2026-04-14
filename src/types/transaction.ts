@@ -46,7 +46,7 @@ export interface Account {
 
 export interface CreateAccountPayload {
   name: string;
-  type: "cash" | "bank" | "digital_wallet";
+  type: "cash" | "checking" | "savings" | "investment";
   balance: number;
   currency: string;
 }
