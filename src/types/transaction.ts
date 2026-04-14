@@ -40,12 +40,34 @@ export interface Account {
   id: number;
   name: string;
   type: string;
+  balance: number;
+  currency: string;
+}
+
+export interface CreateAccountPayload {
+  name: string;
+  type: "cash" | "bank" | "digital_wallet";
+  balance: number;
+  currency: string;
 }
 
 export interface CreditCard {
   id: number;
   name: string;
   last_four: string;
+  cutoff_day: number;
+  payment_grace_days: number;
+  credit_limit: number;
+  currency: string;
+}
+
+export interface CreateCreditCardPayload {
+  name: string;
+  last_four: string;
+  cutoff_day: number;
+  payment_grace_days: number;
+  credit_limit: number;
+  currency: string;
 }
 
 export interface PaginatedTransactions {

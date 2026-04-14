@@ -1,0 +1,56 @@
+import { View, Text, TouchableOpacity, FlatList, ActivityIndicator } from "react-native";
+import { useRouter } from "expo-router";
+import { useCreditCards } from "../../../src/hooks/usePayables";
+import { CreditCard } from "../../../src/types/transaction";
+
+function CreditCardItem({ card }: { card: CreditCard }) {
+  return (
+    <View className="border border-gray-100 rounded-xl px-4 py-3 mb-3">
+      <Text className="text-base font-semibold text-gray-900">{card.name}</Text>
+      <Text className="text-sm text-gray-500 mt-1">···{card.last_four}</Text>
+      <View className="flex-row justify-between mt-2">
+        <Text className="text-sm text-gray-500">
+          Corte: día {card.cutoff_day} de cada mes
+        </Text>
+        <Text className="text-sm text-gray-500">
+          {card.currency} {card.credit_limit.toLocaleString()}
+        </Text>
+      </View>
+    </View>
+  );
+}
+
+export default function CardsScreen() {
+  const router = useRouter();
+  const { data: cards, isLoading } = useCreditCards();
+
+  return (
+    <View className="flex-1 bg-white px-4 pt-12">
+      <Text className="text-2xl font-bold text-gray-900 mb-6">Tarjetas</Text>
+
+      {isLoading ? (
+        <View className="flex-1 items-center justify-center">
+          <ActivityIndicator size="large" color="#4f46e5" />
+        </View>
+      ) : cards && cards.length > 0 ? (
+        <FlatList
+          data={cards}
+          keyExtractor={(item) => String(item.id)}
+          renderItem={({ item }) => <CreditCardItem card={item} />}
+          showsVerticalScrollIndicator={false}
+        />
+      ) : (
+        <View className="flex-1 items-center justify-center">
+          <Text className="text-base text-gray-500">No tenés tarjetas todavía</Text>
+        </View>
+      )}
+
+      <TouchableOpacity
+        onPress={() => router.push("/(app)/cards/new")}
+        className="absolute bottom-8 right-6 bg-indigo-600 w-14 h-14 rounded-full items-center justify-center shadow-lg"
+      >
+        <Text className="text-white text-3xl font-light">+</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}

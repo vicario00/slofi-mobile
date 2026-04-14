@@ -28,7 +28,35 @@ export default function AppLayout() {
         }}
       />
       <Tabs.Screen
+        name="accounts/index"
+        options={{
+          title: "Cuentas",
+          tabBarLabel: "Cuentas",
+          tabBarIcon: ({ color }) => <Text style={{ color, fontSize: 20 }}>🏦</Text>,
+        }}
+      />
+      <Tabs.Screen
         name="register/confirm"
+        options={{
+          href: null, // hide from tab bar
+        }}
+      />
+      <Tabs.Screen
+        name="accounts/new"
+        options={{
+          href: null, // hide from tab bar
+        }}
+      />
+      <Tabs.Screen
+        name="cards/index"
+        options={{
+          title: "Tarjetas",
+          tabBarLabel: "Tarjetas",
+          tabBarIcon: ({ color }) => <Text style={{ color, fontSize: 20 }}>💳</Text>,
+        }}
+      />
+      <Tabs.Screen
+        name="cards/new"
         options={{
           href: null, // hide from tab bar
         }}
