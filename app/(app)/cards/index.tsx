@@ -16,7 +16,7 @@ function CreditCardItem({ card }: { card: CreditCard }) {
           Corte: día {card.cutoff_day}
         </Text>
         <Text className="text-sm text-gray-500">
-          Pago límite: {dayjs(card.payment_due_date).format("D [de] MMMM")}
+          Pago límite: {dayjs(card.payment_due_date + "T12:00:00").format("D [de] MMMM")}
         </Text>
       </View>
       <Text className="text-sm font-medium text-gray-700 mt-1">
