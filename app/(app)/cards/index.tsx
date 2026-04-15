@@ -9,7 +9,10 @@ import dayjs from "dayjs";
  * el off-by-one que ocurre cuando dayjs/Date lo interpreta como UTC midnight.
  */
 function formatDate(dateStr: string): string {
-  const [year, month, day] = dateStr.split("-").map(Number);
+  // El backend manda ISO 8601 con hora UTC ("2026-04-28T00:00:00.000000Z").
+  // Extraemos solo la parte de fecha para evitar el off-by-one de zona horaria.
+  const datePart = dateStr.split("T")[0]; // "2026-04-28"
+  const [year, month, day] = datePart.split("-").map(Number);
   return dayjs(new Date(year, month - 1, day)).format("D [de] MMMM");
 }
 
