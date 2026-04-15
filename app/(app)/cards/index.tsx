@@ -4,6 +4,15 @@ import { useCreditCards } from "../../../src/hooks/usePayables";
 import { CreditCard } from "../../../src/types/transaction";
 import dayjs from "dayjs";
 
+/**
+ * Parsea un string de fecha ISO "YYYY-MM-DD" como hora LOCAL para evitar
+ * el off-by-one que ocurre cuando dayjs/Date lo interpreta como UTC midnight.
+ */
+function formatDate(dateStr: string): string {
+  const [year, month, day] = dateStr.split("-").map(Number);
+  return dayjs(new Date(year, month - 1, day)).format("D [de] MMMM");
+}
+
 function CreditCardItem({ card }: { card: CreditCard }) {
   return (
     <View className="border border-gray-100 rounded-xl px-4 py-3 mb-3">
@@ -16,7 +25,7 @@ function CreditCardItem({ card }: { card: CreditCard }) {
           Corte: día {card.cutoff_day}
         </Text>
         <Text className="text-sm text-gray-500">
-          Pago límite: {dayjs(card.payment_due_date + "T12:00:00").format("D [de] MMMM")}
+          Pago límite: {formatDate(card.payment_due_date)}
         </Text>
       </View>
       <Text className="text-sm font-medium text-gray-700 mt-1">
